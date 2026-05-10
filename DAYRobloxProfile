@@ -1,0 +1,442 @@
+local library = loadstring(game:HttpGet("https://raw.githubusercontent.com/i77lhm/Libraries/refs/heads/main/Millenium/Library.lua"))()
+
+local window = library:window({
+    name = "DAY",
+    suffix = " HUB",
+    gameInfo = "DAY HUB Premium Interface",
+    size = UDim2.new(0, 760, 0, 580)
+})
+
+window:seperator({name = "MAIN MENU"})
+
+--// TABS
+local profile = window:tab({
+    name = "Profile",
+    tabs = {"Player"}
+})
+
+local combat, visuals, player = window:tab({
+    name = "Farm",
+    tabs = {"Aimbot", "Silent", "Misc"}
+})
+
+local farming, teleport, settings = window:tab({
+    name = "Utility",
+    tabs = {"Farm", "Teleport", "Settings"}
+})
+
+local ui, config, credits = window:tab({
+    name = "System",
+    tabs = {"Interface", "Configs", "Credits"}
+})
+
+----------------------------------------------------------------
+-- PROFILE PAGE
+----------------------------------------------------------------
+
+do
+    local column = profile:column({})
+
+    local section = column:section({
+        name = "Player Profile",
+        default = true,
+        size = 0.45
+    })
+
+    ----------------------------------------------------------------
+    -- PROFILE HOLDER
+    ----------------------------------------------------------------
+
+    local profileHolder = library:create("Frame", {
+        Parent = section.content,
+        BackgroundTransparency = 1,
+        Size = UDim2.new(1,0,0,120),
+        Position = UDim2.new(0,0,0,0)
+    })
+
+    ----------------------------------------------------------------
+    -- LOAD PROFILE FRAMEWORK
+    ----------------------------------------------------------------
+
+    ProfileFramework.new(profileHolder)
+
+    ----------------------------------------------------------------
+    -- EXTRA INFO
+    ----------------------------------------------------------------
+
+    local infoSection = column:section({
+        name = "Session",
+        default = true,
+        size = 0.3
+    })
+
+    infoSection:label({
+        name = "DAY HUB",
+        info = [[
+Status : Undetected
+Version : v1.0
+Library : Milenium
+Build : Premium
+]]
+    })
+end
+
+----------------------------------------------------------------
+-- COMBAT TAB
+----------------------------------------------------------------
+
+do
+    local left = combat:column({})
+    local right = combat:column({})
+
+    -- AIMBOT
+    local aim = left:section({
+        name = "Aimbot",
+        default = true,
+        size = 0.55,
+        icon = "rbxassetid://6035047382"
+    })
+
+    aim:toggle({
+        name = "Enable Aimbot",
+        seperator = true
+    })
+
+    aim:toggle({
+        name = "Visible Check",
+        seperator = true
+    })
+
+    aim:slider({
+        name = "FOV",
+        min = 0,
+        max = 500,
+        default = 120,
+        interval = 1
+    })
+
+    aim:slider({
+        name = "Smoothness",
+        min = 1,
+        max = 100,
+        default = 8,
+        interval = 1
+    })
+
+    aim:dropdown({
+        name = "Target Part",
+        items = {"Head", "HumanoidRootPart", "Torso"},
+        default = "Head",
+        seperator = true
+    })
+
+    -- SILENT AIM
+    local silent = right:section({
+        name = "Silent Aim",
+        default = true,
+        size = 0.55,
+        icon = "rbxassetid://6034328955"
+    })
+
+    silent:toggle({
+        name = "Enable Silent",
+        seperator = true
+    })
+
+    silent:toggle({
+        name = "Prediction",
+        seperator = true
+    })
+
+    silent:slider({
+        name = "Hit Chance",
+        min = 0,
+        max = 100,
+        default = 85,
+        interval = 1
+    })
+
+    silent:dropdown({
+        name = "Hit Part",
+        items = {"Head", "Chest", "Random"},
+        default = "Head",
+        seperator = true
+    })
+
+    -- MISC
+    local misc = right:section({
+        name = "Combat Misc",
+        default = true,
+        size = 0.45,
+        icon = "rbxassetid://6034509993"
+    })
+
+    misc:toggle({
+        name = "Auto Reload",
+        seperator = true
+    })
+
+    misc:toggle({
+        name = "No Recoil",
+        seperator = true
+    })
+
+    misc:toggle({
+        name = "Instant Equip",
+        seperator = false
+    })
+end
+
+----------------------------------------------------------------
+-- VISUAL TAB
+----------------------------------------------------------------
+
+do
+    local column = visuals:column({})
+
+    local esp = column:section({
+        name = "ESP Settings",
+        default = true,
+        size = 1,
+        icon = "rbxassetid://6031071053"
+    })
+
+    esp:toggle({
+        name = "Enable ESP",
+        seperator = true
+    }):colorpicker({})
+
+    esp:toggle({
+        name = "Box ESP",
+        seperator = true
+    }):colorpicker({})
+
+    esp:toggle({
+        name = "Name ESP",
+        seperator = true
+    }):colorpicker({})
+
+    esp:toggle({
+        name = "Health Bar",
+        seperator = true
+    }):colorpicker({})
+
+    esp:toggle({
+        name = "Distance",
+        seperator = true
+    })
+
+    esp:dropdown({
+        name = "ESP Font",
+        items = {"Plex", "UI", "Monospace"},
+        default = "UI",
+        seperator = true
+    })
+
+    esp:slider({
+        name = "Render Distance",
+        min = 100,
+        max = 5000,
+        default = 1500,
+        interval = 10
+    })
+end
+
+----------------------------------------------------------------
+-- PLAYER TAB
+----------------------------------------------------------------
+
+do
+    local left = player:column({})
+    local right = player:column({})
+
+    local movement = left:section({
+        name = "Movement",
+        default = true,
+        size = 0.5,
+        icon = "rbxassetid://6031280882"
+    })
+
+    movement:toggle({
+        name = "Speed Hack",
+        seperator = true
+    })
+
+    movement:slider({
+        name = "WalkSpeed",
+        min = 16,
+        max = 200,
+        default = 25,
+        interval = 1
+    })
+
+    movement:toggle({
+        name = "Infinite Jump",
+        seperator = true
+    })
+
+    movement:toggle({
+        name = "Fly",
+        seperator = false
+    })
+
+    local character = right:section({
+        name = "Character",
+        default = true,
+        size = 0.5,
+        icon = "rbxassetid://6031260788"
+    })
+
+    character:toggle({
+        name = "Anti AFK",
+        seperator = true
+    })
+
+    character:toggle({
+        name = "No Clip",
+        seperator = true
+    })
+
+    character:slider({
+        name = "Jump Power",
+        min = 50,
+        max = 300,
+        default = 75,
+        interval = 1
+    })
+end
+
+----------------------------------------------------------------
+-- FARM TAB
+----------------------------------------------------------------
+
+do
+    local column = farming:column({})
+
+    local autofarm = column:section({
+        name = "Auto Farm",
+        default = true,
+        size = 1,
+        icon = "rbxassetid://6034684935"
+    })
+
+    autofarm:toggle({
+        name = "Enable Farm",
+        seperator = true
+    })
+
+    autofarm:dropdown({
+        name = "Farm Mode",
+        items = {"Closest", "Lowest HP", "Boss"},
+        default = "Closest",
+        seperator = true
+    })
+
+    autofarm:toggle({
+        name = "Auto Collect",
+        seperator = true
+    })
+
+    autofarm:toggle({
+        name = "Auto Sell",
+        seperator = false
+    })
+end
+
+----------------------------------------------------------------
+-- TELEPORT TAB
+----------------------------------------------------------------
+
+do
+    local column = teleport:column({})
+
+    local tele = column:section({
+        name = "Teleport",
+        default = true,
+        size = 1,
+        icon = "rbxassetid://6035190846"
+    })
+
+    tele:dropdown({
+        name = "Select Location",
+        items = {
+            "Spawn",
+            "Shop",
+            "Boss Area",
+            "Safe Zone"
+        },
+        default = "Spawn",
+        seperator = true
+    })
+
+    tele:toggle({
+        name = "Auto Teleport",
+        seperator = true
+    })
+end
+
+----------------------------------------------------------------
+-- SETTINGS TAB
+----------------------------------------------------------------
+
+do
+    local column = settings:column({})
+
+    local ui_settings = column:section({
+        name = "UI Settings",
+        default = true,
+        size = 1,
+        icon = "rbxassetid://6031289445"
+    })
+
+    ui_settings:toggle({
+        name = "Watermark",
+        seperator = true
+    })
+
+    ui_settings:toggle({
+        name = "Blur Background",
+        seperator = true
+    })
+
+    ui_settings:slider({
+        name = "Menu Transparency",
+        min = 0,
+        max = 100,
+        default = 15,
+        interval = 1
+    })
+end
+
+----------------------------------------------------------------
+-- CREDITS TAB
+----------------------------------------------------------------
+
+do
+    local column = credits:column({})
+
+    local info = column:section({
+        name = "Credits",
+        default = true,
+        size = 1,
+        icon = "rbxassetid://6031075938"
+    })
+
+    info:label({
+        name = "DAY HUB",
+        info = [[
+Advanced Roblox Interface
+
+UI Designer:
+DAY HUB Team
+
+Library:
+Modified Milenium Library
+
+Status:
+Premium Build
+]]
+    })
+end
+
+library:init_config(window)
