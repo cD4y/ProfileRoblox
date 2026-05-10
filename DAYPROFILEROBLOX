@@ -12,11 +12,11 @@ function ProfileFramework.new(parent)
     self.Parent = parent
 
     ----------------------------------------------------------------
-    -- USE ORIGINAL VARIABLES FROM test1.lua
+    -- PLAYER REFERENCES
     ----------------------------------------------------------------
 
-    self.Player = lp
-    self.Players = players
+    self.Players = game:GetService("Players")
+    self.Player = self.Players.LocalPlayer
 
     self:Create()
 
