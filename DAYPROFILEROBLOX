@@ -1,0 +1,190 @@
+--// DAY HUB PROFILE FRAMEWORK
+----------------------------------------------------------------
+-- PROFILE FRAMEWORK
+----------------------------------------------------------------
+
+local ProfileFramework = {}
+ProfileFramework.__index = ProfileFramework
+
+function ProfileFramework.new(parent)
+    local self = setmetatable({}, ProfileFramework)
+
+    self.Parent = parent
+
+    ----------------------------------------------------------------
+    -- USE ORIGINAL VARIABLES FROM test1.lua
+    ----------------------------------------------------------------
+
+    self.Player = lp
+    self.Players = players
+
+    self:Create()
+
+    return self
+end
+
+function ProfileFramework:Create()
+
+    ----------------------------------------------------------------
+    -- PLAYER DATA
+    ----------------------------------------------------------------
+
+    local username = self.Player.Name
+    local displayname = self.Player.DisplayName
+    local userid = self.Player.UserId
+
+    local thumbnail = self.Players:GetUserThumbnailAsync(
+        userid,
+        Enum.ThumbnailType.HeadShot,
+        Enum.ThumbnailSize.Size420x420
+    )
+
+    ----------------------------------------------------------------
+    -- MAIN HOLDER
+    ----------------------------------------------------------------
+
+    local Holder = library:create("Frame", {
+        Parent = self.Parent,
+        BackgroundColor3 = Color3.fromRGB(18,18,24),
+        BorderSizePixel = 0,
+        Size = UDim2.new(1,-10,0,110),
+        Position = UDim2.new(0,5,0,5)
+    })
+
+    library:create("UICorner", {
+        Parent = Holder,
+        CornerRadius = UDim.new(0,12)
+    })
+
+    ----------------------------------------------------------------
+    -- GRADIENT
+    ----------------------------------------------------------------
+
+    library:create("UIGradient", {
+        Parent = Holder,
+        Color = ColorSequence.new({
+            ColorSequenceKeypoint.new(0, Color3.fromRGB(30,30,40)),
+            ColorSequenceKeypoint.new(1, Color3.fromRGB(20,20,30))
+        }),
+        Rotation = 45
+    })
+
+    ----------------------------------------------------------------
+    -- AVATAR
+    ----------------------------------------------------------------
+
+    local Avatar = library:create("ImageLabel", {
+        Parent = Holder,
+        BackgroundTransparency = 1,
+        Size = UDim2.new(0,74,0,74),
+        Position = UDim2.new(0,18,0.5,-37),
+        Image = thumbnail
+    })
+
+    library:create("UICorner", {
+        Parent = Avatar,
+        CornerRadius = UDim.new(1,0)
+    })
+
+    ----------------------------------------------------------------
+    -- ONLINE STATUS
+    ----------------------------------------------------------------
+
+    local Status = library:create("Frame", {
+        Parent = Avatar,
+        Size = UDim2.new(0,14,0,14),
+        Position = UDim2.new(1,-14,1,-14),
+        BackgroundColor3 = Color3.fromRGB(0,255,120),
+        BorderSizePixel = 0
+    })
+
+    library:create("UICorner", {
+        Parent = Status,
+        CornerRadius = UDim.new(1,0)
+    })
+
+    ----------------------------------------------------------------
+    -- DISPLAY NAME
+    ----------------------------------------------------------------
+
+    local DisplayName = library:create("TextLabel", {
+        Parent = Holder,
+        BackgroundTransparency = 1,
+        Position = UDim2.new(0,110,0,20),
+        Size = UDim2.new(1,-120,0,28),
+        Font = Enum.Font.GothamBold,
+        Text = displayname,
+        TextColor3 = Color3.fromRGB(255,255,255),
+        TextSize = 22,
+        TextXAlignment = Enum.TextXAlignment.Left
+    })
+
+    ----------------------------------------------------------------
+    -- USERNAME
+    ----------------------------------------------------------------
+
+    local Username = library:create("TextLabel", {
+        Parent = Holder,
+        BackgroundTransparency = 1,
+        Position = UDim2.new(0,110,0,46),
+        Size = UDim2.new(1,-120,0,20),
+        Font = Enum.Font.Gotham,
+        Text = "@"..username,
+        TextColor3 = Color3.fromRGB(170,170,170),
+        TextSize = 15,
+        TextXAlignment = Enum.TextXAlignment.Left
+    })
+
+    ----------------------------------------------------------------
+    -- USER ID
+    ----------------------------------------------------------------
+
+    local UserId = library:create("TextLabel", {
+        Parent = Holder,
+        BackgroundTransparency = 1,
+        Position = UDim2.new(0,110,0,66),
+        Size = UDim2.new(1,-120,0,18),
+        Font = Enum.Font.GothamMedium,
+        Text = "ID : "..userid,
+        TextColor3 = Color3.fromRGB(120,120,120),
+        TextSize = 13,
+        TextXAlignment = Enum.TextXAlignment.Left
+    })
+
+    ----------------------------------------------------------------
+    -- DAY HUB TAG
+    ----------------------------------------------------------------
+
+    local Tag = library:create("TextLabel", {
+        Parent = Holder,
+        BackgroundColor3 = Color3.fromRGB(120,90,255),
+        BorderSizePixel = 0,
+        Position = UDim2.new(1,-90,0,16),
+        Size = UDim2.new(0,72,0,22),
+        Font = Enum.Font.GothamBold,
+        Text = "DAY HUB",
+        TextColor3 = Color3.fromRGB(255,255,255),
+        TextSize = 12
+    })
+
+    library:create("UICorner", {
+        Parent = Tag,
+        CornerRadius = UDim.new(0,6)
+    })
+
+    ----------------------------------------------------------------
+    -- STROKE
+    ----------------------------------------------------------------
+
+    library:create("UIStroke", {
+        Parent = Holder,
+        Thickness = 1,
+        Transparency = 0.85,
+        Color = Color3.fromRGB(255,255,255)
+    })
+
+    self.Holder = Holder
+
+end
+
+return ProfileFramework
